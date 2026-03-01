@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Altiero Spinelli — EuropaNet</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=IM+Fell+English:ital@0;1&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1208;
+    --parchment: #f5eed8;
+    --parchment2: #ede3c4;
+    --sepia: #8b6914;
+    --sepia-dark: #5c4209;
+    --red: #9b2a2a;
+    --blue-eu: #1a3a6b;
+    --gold: #c9941a;
+    --cream: #faf6ea;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--parchment2);
+    font-family: 'IM Fell English', serif;
+    color: var(--ink);
+    min-height: 100vh;
+    background-image: 
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%238b6914' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* ─── HEADER / NAVBAR ─── */
+  .navbar {
+    background: var(--blue-eu);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 24px;
+    border-bottom: 3px solid var(--gold);
+    position: sticky; top: 0; z-index: 100;
+  }
+  .navbar-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+  .navbar-logo span { color: white; font-style: italic; }
+  .navbar-stars { font-size: 1rem; letter-spacing: 2px; color: var(--gold); }
+
+  /* ─── LAYOUT ─── */
+  .container {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 24px 16px 60px;
+  }
+
+  /* ─── PROFILE CARD ─── */
+  .profile-card {
+    background: var(--cream);
+    border: 2px solid var(--sepia);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 24px;
+    box-shadow: 4px 4px 0 var(--sepia-dark);
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .profile-banner {
+    height: 130px;
+    background: var(--blue-eu);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .profile-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 20px,
+      rgba(201,148,26,0.07) 20px,
+      rgba(201,148,26,0.07) 40px
+    );
+  }
+  .banner-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    text-align: center;
+    z-index: 1;
+  }
+  .eu-stars-banner {
+    font-size: 2rem;
+    color: var(--gold);
+    letter-spacing: 6px;
+    z-index: 1;
+    text-shadow: 0 0 20px rgba(201,148,26,0.5);
+  }
+
+  .profile-body {
+    padding: 16px 20px 20px;
+    position: relative;
+  }
+
+  .profile-avatar {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    border: 3px solid var(--sepia);
+    background: var(--sepia-dark);
+    position: absolute;
+    top: -40px; left: 20px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 2.2rem;
+    box-shadow: 2px 2px 0 var(--ink);
+    overflow: hidden;
+  }
+  .avatar-initials {
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: var(--gold);
+  }
+
+  .profile-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .btn {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border: 1.5px solid var(--sepia-dark);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+  .btn-follow {
+    background: var(--blue-eu);
+    color: white;
+    border-color: var(--blue-eu);
+  }
+  .btn-follow:hover { background: var(--sepia-dark); border-color: var(--sepia-dark); }
+  .btn-msg {
+    background: transparent;
+    color: var(--ink);
+  }
+  .btn-msg:hover { background: var(--parchment); }
+
+  .profile-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin-top: 28px;
+    line-height: 1.1;
+  }
+  .profile-handle {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.78rem;
+    color: var(--sepia);
+    margin: 3px 0 10px;
+  }
+  .profile-bio {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    font-style: italic;
+    color: var(--ink);
+    border-left: 3px solid var(--gold);
+    padding-left: 12px;
+    margin: 12px 0;
+  }
+  .profile-meta {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    color: var(--sepia);
+    margin-top: 12px;
+  }
+  .profile-meta span { display: flex; align-items: center; gap: 4px; }
+
+  .profile-stats {
+    display: flex;
+    gap: 24px;
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--parchment2);
+  }
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--blue-eu);
+    display: block;
+  }
+  .stat-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sepia);
+  }
+
+  /* ─── TABS ─── */
+  .tabs {
+    display: flex;
+    border-bottom: 2px solid var(--sepia);
+    margin-bottom: 20px;
+    background: var(--cream);
+    border: 2px solid var(--sepia);
+    box-shadow: 2px 2px 0 var(--sepia-dark);
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+  .tab {
+    flex: 1;
+    padding: 10px 0;
+    text-align: center;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    color: var(--sepia);
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+  }
+  .tab.active {
+    color: var(--blue-eu);
+    border-bottom: 3px solid var(--blue-eu);
+    font-weight: 700;
+    background: var(--parchment);
+  }
+  .tab:hover:not(.active) { background: var(--parchment2); }
+
+  /* ─── POSTS ─── */
+  .post {
+    background: var(--cream);
+    border: 2px solid var(--sepia);
+    border-radius: 2px;
+    margin-bottom: 20px;
+    box-shadow: 3px 3px 0 var(--sepia-dark);
+    overflow: hidden;
+    animation: fadeUp 0.8s ease both;
+  }
+  .post:nth-child(2) { animation-delay: 0.15s; }
+  .post:nth-child(3) { animation-delay: 0.3s; }
+
+  .post-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px 10px;
+  }
+  .post-avatar {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--blue-eu);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 0.8rem;
+    color: var(--gold);
+    border: 1.5px solid var(--sepia);
+    flex-shrink: 0;
+  }
+  .post-meta { flex: 1; }
+  .post-author {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+  }
+  .post-date {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    color: var(--sepia);
+  }
+
+  /* Post image (simulated with CSS art) */
+  .post-image {
+    width: 100%;
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .post-image-ventotene {
+    background: 
+      radial-gradient(ellipse at 60% 40%, rgba(26,58,107,0.8) 0%, transparent 60%),
+      linear-gradient(180deg, #8ab4c9 0%, #5a8fa8 30%, #c9a96e 60%, #a0784a 100%);
+  }
+  .post-image-ventotene::before {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 45%;
+    background: linear-gradient(180deg, transparent, rgba(101,72,38,0.9));
+  }
+  .post-image-ventotene .scene-icon {
+    font-size: 4rem;
+    filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5));
+    z-index: 1;
+  }
+  .post-image-ventotene .scene-text {
+    position: absolute;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    letter-spacing: 2px;
+    color: rgba(255,255,255,0.7);
+    text-transform: uppercase;
+    white-space: nowrap;
+    z-index: 2;
+  }
+
+  .post-image-schuman {
+    background: linear-gradient(135deg, #2c2416 0%, #4a3820 40%, #6b5030 100%);
+  }
+  .post-image-schuman::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(255,255,255,0.02) 2px, rgba(255,255,255,0.02) 4px);
+  }
+  .post-image-schuman .scene-icon {
+    font-size: 3rem;
+    z-index: 1;
+  }
+  .post-image-schuman .scene-label {
+    position: absolute;
+    top: 20px;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--gold);
+    letter-spacing: 2px;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+  }
+
+  .post-image-manifesto {
+    background: var(--parchment);
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+  }
+  .manifesto-lines {
+    width: 100%;
+    max-width: 320px;
+  }
+  .manifesto-line {
+    height: 8px;
+    background: var(--ink);
+    border-radius: 1px;
+    margin-bottom: 6px;
+    opacity: 0.15;
+  }
+  .manifesto-line:nth-child(odd) { width: 90%; }
+  .manifesto-line:nth-child(3n) { width: 70%; }
+  .manifesto-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 900;
+    color: var(--ink);
+    text-align: center;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .manifesto-subtitle {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sepia);
+    text-align: center;
+    margin-bottom: 16px;
+  }
+
+  .post-caption {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    line-height: 1.6;
+  }
+  .post-caption strong {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--blue-eu);
+  }
+
+  .post-actions {
+    display: flex;
+    gap: 16px;
+    padding: 10px 16px 14px;
+    border-top: 1px solid var(--parchment2);
+  }
+  .post-action {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.72rem;
+    color: var(--sepia);
+    cursor: pointer;
+    transition: color 0.15s;
+  }
+  .post-action:hover { color: var(--blue-eu); }
+  .post-action .icon { font-size: 0.9rem; }
+
+  /* ─── FRIENDS PANEL ─── */
+  .friends-panel {
+    background: var(--cream);
+    border: 2px solid var(--sepia);
+    box-shadow: 3px 3px 0 var(--sepia-dark);
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .panel-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    font-weight: 700;
+    padding: 14px 16px 10px;
+    border-bottom: 1.5px solid var(--parchment2);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .panel-title::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.7rem;
+  }
+
+  .friend-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--parchment2);
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .friend-item:last-child { border-bottom: none; }
+  .friend-item:hover { background: var(--parchment); }
+
+  .friend-avatar {
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 900;
+    font-size: 0.85rem;
+    border: 1.5px solid var(--sepia);
+    flex-shrink: 0;
+    color: white;
+  }
+  .friend-info { flex: 1; }
+  .friend-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+  }
+  .friend-role {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.65rem;
+    color: var(--sepia);
+    margin-top: 1px;
+  }
+  .friend-tag {
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.6rem;
+    padding: 2px 6px;
+    border: 1px solid;
+    border-radius: 1px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .tag-ally { border-color: var(--blue-eu); color: var(--blue-eu); background: rgba(26,58,107,0.06); }
+  .tag-vision { border-color: var(--gold); color: var(--sepia-dark); background: rgba(201,148,26,0.08); }
+  .tag-close { border-color: var(--red); color: var(--red); background: rgba(155,42,42,0.06); }
+
+  /* Tab panels */
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(18px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── FOOTER ─── */
+  .footer {
+    text-align: center;
+    margin-top: 32px;
+    font-family: 'Courier Prime', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--sepia);
+    opacity: 0.6;
+  }
+
+  .section-divider {
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 0.75rem;
+    letter-spacing: 4px;
+    color: var(--sepia);
+    margin: 24px 0 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .section-divider::before, .section-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--sepia);
+    opacity: 0.3;
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <div class="navbar-logo">Europa<span>Net</span></div>
+  <div class="navbar-stars">★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★ ★</div>
+  <div style="font-family:'Courier Prime',monospace;font-size:0.65rem;color:rgba(255,255,255,0.5);letter-spacing:1px;">EST. MCMXLVII</div>
+</nav>
+
+<div class="container">
+
+  <!-- PROFILE CARD -->
+  <div class="profile-card">
+    <div class="profile-banner">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:6px;z-index:1">
+        <div class="eu-stars-banner">★ ★ ★ ★ ★ ★</div>
+        <div class="banner-text">Per un'Europa libera e unita</div>
+      </div>
+    </div>
+    <div class="profile-body">
+      <div class="profile-avatar"><span class="avatar-initials">AS</span></div>
+      <div class="profile-actions">
+        <button class="btn btn-msg">✉ Messaggio</button>
+        <button class="btn btn-follow">+ Segui</button>
+      </div>
+      <div class="profile-name">Altiero Spinelli</div>
+      <div class="profile-handle">@spinelli_ventotene · Roma, Italia</div>
+      <div class="profile-bio">
+        Ex confinato a Ventotene, sognatore di un'Europa unita e federale. Credo che la pace non si costruisca con i trattati, ma con la volontà dei popoli di essere UNO.
+        Manifesto nel cassetto — e nel cuore d'Europa. 📜
+      </div>
+      <div class="profile-meta">
+        <span>🗓 Membro dal 1907</span>
+        <span>📍 Isola di Ventotene (confinato)</span>
+        <span>🏛 Parlamento Europeo</span>
+      </div>
+      <div class="profile-stats">
+        <div class="stat">
+          <span class="stat-num">5</span>
+          <span class="stat-label">Alleati</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">1</span>
+          <span class="stat-label">Manifesto</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">∞</span>
+          <span class="stat-label">Visione</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num">10</span>
+          <span class="stat-label">Anni di carcere</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABS -->
+  <div class="tabs">
+    <div class="tab active" onclick="switchTab('posts', this)">📰 Post</div>
+    <div class="tab" onclick="switchTab('friends', this)">🤝 Alleati</div>
+    <div class="tab" onclick="switchTab('about', this)">📖 Chi sono</div>
+  </div>
+
+  <!-- POSTS TAB -->
+  <div id="tab-posts" class="tab-panel active">
+
+    <!-- Post 1: Ventotene -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">AS</div>
+        <div class="post-meta">
+          <div class="post-author">Altiero Spinelli</div>
+          <div class="post-date">Giugno 1941 · Isola di Ventotene</div>
+        </div>
+      </div>
+      <div class="post-image post-image-ventotene">
+        <div class="scene-icon">🏝️</div>
+        <div class="scene-text">Ventotene — Mediterraneo, 1941</div>
+      </div>
+      <div class="post-caption">
+        Guardano il mare e vedono un confine. Io guardo lo stesso mare e vedo un <strong>ponte</strong>. 
+        Oggi, tra queste mura di confino, ho scritto parole che spero un giorno cambieranno il destino di un intero continente. 
+        Lo chiamano esilio. Io lo chiamo il posto dove è nata l'Europa. 
+        <br><br><em>Il manoscritto è nascosto in una lattina di sardine. Che viaggio dovrà fare...</em>
+      </div>
+      <div class="post-actions">
+        <div class="post-action"><span class="icon">♡</span> 1.941 mi piace</div>
+        <div class="post-action"><span class="icon">↩</span> 312 condivisioni</div>
+        <div class="post-action"><span class="icon">★</span> Salva</div>
+      </div>
+    </div>
+
+    <!-- Post 2: Dichiarazione Schuman -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">AS</div>
+        <div class="post-meta">
+          <div class="post-author">Altiero Spinelli</div>
+          <div class="post-date">9 Maggio 1950 · Parigi</div>
+        </div>
+      </div>
+      <div class="post-image post-image-schuman">
+        <div class="scene-label">Dichiarazione Schuman — Parigi, 9 maggio 1950</div>
+        <div class="scene-icon">🖋️</div>
+      </div>
+      <div class="post-caption">
+        Oggi il mio amico Robert ha fatto qualcosa di straordinario: ha proposto di mettere insieme il carbone e l'acciaio di Francia e Germania. 
+        Due nazioni che si sono fatte la guerra per decenni, <strong>ora unite dalla stessa fornace</strong>.
+        <br><br>
+        Non è ancora l'Europa federale che sogno. Ma è il primo mattone. E i grandi edifici si costruiscono un mattone alla volta.
+        <br><br>
+        <em>"La pace mondiale non potrà essere salvaguardata senza sforzi creativi..."</em> — Schuman aveva ragione. 🕊️
+      </div>
+      <div class="post-actions">
+        <div class="post-action"><span class="icon">♡</span> 9.503 mi piace</div>
+        <div class="post-action"><span class="icon">↩</span> 1.950 condivisioni</div>
+        <div class="post-action"><span class="icon">★</span> Salva</div>
+      </div>
+    </div>
+
+    <!-- Post 3: Manifesto -->
+    <div class="post">
+      <div class="post-header">
+        <div class="post-avatar">AS</div>
+        <div class="post-meta">
+          <div class="post-author">Altiero Spinelli</div>
+          <div class="post-date">Agosto 1941 · Ventotene</div>
+        </div>
+      </div>
+      <div class="post-image post-image-manifesto">
+        <div class="manifesto-title">Manifesto di Ventotene</div>
+        <div class="manifesto-subtitle">Per un'Europa libera e unita · 1941</div>
+        <div class="manifesto-lines">
+          <div class="manifesto-line" style="opacity:0.5;height:10px;margin-bottom:8px;"></div>
+          <div class="manifesto-line"></div><div class="manifesto-line"></div>
+          <div class="manifesto-line"></div><div class="manifesto-line" style="width:50%"></div>
+          <div class="manifesto-line"></div><div class="manifesto-line"></div>
+          <div class="manifesto-line" style="width:80%"></div>
+          <div class="manifesto-line"></div><div class="manifesto-line" style="width:60%"></div>
+        </div>
+      </div>
+      <div class="post-caption">
+        È finito. Ho scritto con Ernesto Rossi il testo che — ne sono certo — un giorno leggeranno nei parlamenti d'Europa. 
+        La guerra dimostra ogni giorno che gli <strong>Stati nazionali sono la vera malattia del continente</strong>.
+        <br><br>
+        La cura? Una federazione europea. Non un'alleanza di governi, ma una vera unione di popoli, con leggi comuni, esercito comune, destino comune.
+        <br><br>
+        <em>Lo chiameranno utopia. Ma l'utopia di oggi è la realtà di domani.</em> ✊
+      </div>
+      <div class="post-actions">
+        <div class="post-action"><span class="icon">♡</span> 41.800 mi piace</div>
+        <div class="post-action"><span class="icon">↩</span> 7.740 condivisioni</div>
+        <div class="post-action"><span class="icon">★</span> Salva</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- FRIENDS TAB -->
+  <div id="tab-friends" class="tab-panel">
+    <div class="friends-panel">
+      <div class="panel-title">Padri Fondatori — Rete di Alleati</div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#1a3a6b;">RS</div>
+        <div class="friend-info">
+          <div class="friend-name">Robert Schuman</div>
+          <div class="friend-role">🇫🇷 Ministro degli Esteri Francia · Dichiarazione Schuman</div>
+        </div>
+        <span class="friend-tag tag-close">Stretto alleato</span>
+      </div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#2d6e3e;">JM</div>
+        <div class="friend-info">
+          <div class="friend-name">Jean Monnet</div>
+          <div class="friend-role">🇫🇷 Architetto CECA · Metodo comunitario</div>
+        </div>
+        <span class="friend-tag tag-vision">Visionario</span>
+      </div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#7a3020;">AdG</div>
+        <div class="friend-info">
+          <div class="friend-name">Alcide De Gasperi</div>
+          <div class="friend-role">🇮🇹 Presidente del Consiglio · Italia europea</div>
+        </div>
+        <span class="friend-tag tag-ally">Alleato</span>
+      </div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#4a4020;">KA</div>
+        <div class="friend-info">
+          <div class="friend-name">Konrad Adenauer</div>
+          <div class="friend-role">🇩🇪 Cancelliere · Riconciliazione franco-tedesca</div>
+        </div>
+        <span class="friend-tag tag-ally">Alleato</span>
+      </div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#1a5a3a;">PHS</div>
+        <div class="friend-info">
+          <div class="friend-name">Paul-Henri Spaak</div>
+          <div class="friend-role">🇧🇪 Ministro Belgio · Trattati di Roma</div>
+        </div>
+        <span class="friend-tag tag-vision">Costruttore</span>
+      </div>
+
+      <div class="friend-item">
+        <div class="friend-avatar" style="background:#5a1a1a;">ER</div>
+        <div class="friend-info">
+          <div class="friend-name">Ernesto Rossi</div>
+          <div class="friend-role">🇮🇹 Co-autore Manifesto di Ventotene</div>
+        </div>
+        <span class="friend-tag tag-close">Fratello d'ideali</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ABOUT TAB -->
+  <div id="tab-about" class="tab-panel">
+    <div class="friends-panel">
+      <div class="panel-title">La mia storia</div>
+      <div style="padding:16px;line-height:1.75;font-size:0.9rem;">
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1907</strong> — Nasco a Roma in una famiglia di socialisti convinti. Il destino era già scritto.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1924</strong> — Iscritto al Partito Comunista a soli 17 anni. Arrestato quasi subito. Il fascismo non ama i sognatori.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1927–1937</strong> — Dieci anni di carcere. Non mi spezzano. Mi formano.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1941</strong> — Confinato a Ventotene, scrivo con Ernesto Rossi il <em>Manifesto per un'Europa libera e unita</em>. È il mio capolavoro — e appartiene a tutti.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1970–1986</strong> — Membro e poi protagonista del Parlamento Europeo. Nel 1984 faccio approvare il <em>Progetto di Trattato sull'Unione Europea</em>. Troppo avanti per i governi. Ma il seme è piantato.
+        </p>
+        <p style="margin-bottom:12px;">
+          <strong style="font-family:'Playfair Display',serif;font-style:italic;">1986</strong> — Me ne vado. Ma il Parlamento Europeo di Bruxelles porta il mio nome. Non male per un confinato di Ventotene.
+        </p>
+        <div style="margin-top:16px;padding:12px;border-left:3px solid var(--gold);background:var(--parchment);font-style:italic;font-size:0.88rem;">
+          "Il processo di unificazione europea marcerà per la via delle crisi, delle soluzioni adottate di volta in volta." — Altiero Spinelli
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">EuropaNet · La rete dei Padri Fondatori · MCMXLVII – MCMXCII</div>
+</div>
+
+<script>
+function switchTab(name, el) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  document.getElementById('tab-' + name).classList.add('active');
+}
+</script>
+</body>
+</html>
